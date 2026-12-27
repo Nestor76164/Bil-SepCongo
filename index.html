@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06172a">
+  <title>SEP-CONGO | Supervision cyber-physique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="SEP-CONGO accueil">
+      <div class="brand-mark">ϟ</div>
+      <div><strong>SEP-CONGO</strong><small>Système de production<br>d'énergie</small></div>
+    </a>
+    <div class="side-label">ESPACE DE SUPERVISION</div>
+    <nav class="nav-menu">
+      <button class="nav-link active" data-page="dashboard"><span>⌂</span> Tableau de bord</button>
+      <button class="nav-link" data-page="supervision"><span>▣</span> Supervision</button>
+      <button class="nav-link" data-page="control"><span>⛭</span> Contrôle & commandes</button>
+      <button class="nav-link" data-page="security"><span>⬡</span> Cybersécurité</button>
+      <button class="nav-link" data-page="alarms"><span>♧</span> Alarmes <b class="nav-count" id="navAlarmCount">2</b></button>
+      <button class="nav-link" data-page="history"><span>◷</span> Historique</button>
+      <button class="nav-link" data-page="reports"><span>▤</span> Rapports</button>
+      <button class="nav-link" data-page="settings"><span>⚙</span> Paramètres</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="industry-art"><span>⚙</span><span>⌁</span><span>◈</span></div>
+      <strong>INDUSTRIE 5.0</strong>
+      <p>IoT · IA · CPS<br>Supervision · Sécurité</p>
+      <div class="sidebar-version">PLATEFORME DE DÉMONSTRATION<br>Version 1.0.0</div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div class="top-title">
+        <div class="chip-icon">⌘</div>
+        <div><h1>Système cyber-physique sécurisé</h1><p>Supervision, contrôle et gestion des paramètres de sécurité des moteurs thermiques ABC</p></div>
+      </div>
+      <div class="top-actions">
+        <label class="station-select"><small>STATION ACTIVE</small>
+          <select id="stationSelect"><option value="Kisantu">SEP-CONGO Kisantu</option><option value="Lufu">SEP-CONGO Lufu</option></select>
+        </label>
+        <button class="icon-button" id="notificationButton" title="Notifications">♧<i id="notificationDot"></i></button>
+        <div class="profile"><div class="avatar">AD</div><div><strong>Administrateur</strong><small>Superviseur</small></div><span>⌄</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="page-heading">
+        <div><div class="eyebrow">CENTRE DE COMMANDEMENT / <span id="stationCrumb">KISANTU</span></div><h2 id="pageTitle">Tableau de bord</h2><p id="pageSubtitle">Vue globale de l'état opérationnel et de la sécurité des installations.</p></div>
+        <div class="live-pill"><span class="pulse"></span> SYSTÈME EN DIRECT <span id="lastUpdate">--:--:--</span></div>
+      </div>
+
+      <section class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>Moteurs opérationnels</span><span class="metric-icon green">⚙</span></div><div class="metric-value"><strong id="activeMotors">3</strong><em>/ 4</em></div><div class="metric-foot"><span class="status-dot green-dot"></span><span id="availability">75 % de disponibilité</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Température moyenne</span><span class="metric-icon cyan">♨</span></div><div class="metric-value"><strong id="avgTemp">87,4</strong><em>°C</em></div><div class="metric-foot positive">↓ 1,2 °C <span class="muted">sur les dernières mesures</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Pression d'huile</span><span class="metric-icon amber">◉</span></div><div class="metric-value"><strong id="avgPressure">4,2</strong><em>bar</em></div><div class="metric-foot"><span class="status-dot green-dot"></span>Plage recommandée : 3,5 – 5,0 bar</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Vibrations moyennes</span><span class="metric-icon cyan">∿</span></div><div class="metric-value"><strong id="avgVibration">2,6</strong><em>mm/s</em></div><div class="metric-foot"><span class="tag tag-green">NORMAL</span><span class="muted">Seuil : 4,0 mm/s</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Alertes actives</span><span class="metric-icon red">⚠</span></div><div class="metric-value"><strong class="red-text" id="activeAlerts">2</strong></div><div class="metric-foot"><span class="status-dot red-dot"></span>Événements nécessitant une vérification</div></article>
+        <article class="metric-card"><div class="metric-top"><span>État cybersécurité</span><span class="metric-icon green">⬡</span></div><div class="metric-value"><strong class="green-text security-state">Sécurisé</strong></div><div class="metric-foot"><span class="status-dot green-dot"></span>Authentification et réseau actifs</div></article>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel engine-panel">
+          <div class="panel-header"><div><span class="panel-symbol">▣</span><div><h3>Supervision des moteurs thermiques ABC</h3><small>Vue synthétique des équipements – <span id="engineStation">SEP-CONGO Kisantu</span></small></div></div><span class="live-label">● LIVE</span></div>
+          <div class="engine-content">
+            <div class="engine-visual">
+              <div class="visual-glow"></div>
+              <div class="engine-illustration"><div class="engine-top">ABC <small>POWER SYSTEM</small></div><div class="engine-body"><div class="engine-grill"></div><div class="engine-wheel"></div><div class="engine-wheel second"></div></div><div class="engine-base"></div><div class="engine-pipe"></div></div>
+              <div class="sensor sensor-temp"><span>♨</span><small>TEMPÉRATURE</small><strong id="visualTemp">87,6 °C</strong></div>
+              <div class="sensor sensor-pressure"><span>◉</span><small>PRESSION HUILE</small><strong id="visualPressure">4,2 bar</strong></div>
+              <div class="sensor sensor-vibration"><span>∿</span><small>VIBRATIONS</small><strong id="visualVibration">2,6 mm/s</strong></div>
+              <div class="sensor sensor-fuel"><span>▰</span><small>CARBURANT</small><strong id="visualFuel">78 %</strong></div>
+              <div class="visual-caption"><span class="status-dot green-dot"></span> Équipement surveillé par IoT</div>
+            </div>
+            <div class="parameter-list">
+              <div class="subheading">PARAMÈTRES DE SÉCURITÉ <span>M1</span></div>
+              <div class="parameter-row"><span>♨ Température</span><strong id="paramTemp">87,6 °C</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>◉ Pression d'huile</span><strong id="paramPressure">4,2 bar</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>∿ Vibrations</span><strong id="paramVibration">2,6 mm/s</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>▰ Niveau carburant</span><strong id="paramFuel">78 %</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>↻ Vitesse rotation</span><strong id="paramSpeed">1 500 tr/min</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>❄ Refroidissement</span><strong class="green-text">Normal</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>⌁ Émissions</span><strong>310 ppm</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>ϟ Batterie</span><strong>27,4 V</strong><i class="ok-dot"></i></div>
+              <div class="parameter-row"><span>⏻ Arrêt d'urgence</span><strong class="green-text">Inactif</strong><i class="ok-dot"></i></div>
+            </div>
+          </div>
+          <div class="engine-tabs" id="engineTabs"></div>
+        </section>
+
+        <section class="panel command-panel">
+          <div class="panel-header"><div><span class="panel-symbol">⌘</span><div><h3>Contrôle & commandes</h3><small>Actions simulées sur l'équipement sélectionné</small></div></div></div>
+          <div class="selected-engine">MOTEUR SÉLECTIONNÉ <strong id="selectedEngineLabel">M1</strong></div>
+          <div class="command-buttons">
+            <button class="command-btn start" id="startBtn"><span>▶</span> Démarrer</button>
+            <button class="command-btn stop" id="stopBtn"><span>■</span> Arrêter</button>
+            <button class="command-btn maintenance" id="maintenanceBtn"><span>🔧</span> Maintenance</button>
+            <button class="command-btn reset" id="resetBtn"><span>♧</span> Réinitialiser alarme</button>
+            <button class="command-btn safe" id="safeBtn"><span>⬡</span> Basculer en mode sûr</button>
+          </div>
+          <div class="command-note"><span>ⓘ</span> Mode démonstration : aucune commande physique n'est envoyée au moteur.</div>
+        </section>
+
+        <section class="panel cyber-panel">
+          <div class="panel-header"><div><span class="panel-symbol">⬡</span><div><h3>Cybersécurité</h3><small>État de protection du système</small></div></div></div>
+          <div class="cyber-list">
+            <div><span>⌁ État du réseau IoT</span><b class="tag tag-green">En ligne</b></div>
+            <div><span>♙ Authentification</span><b class="tag tag-green">Active (MFA)</b></div>
+            <div><span>⬡ Pare-feu</span><b class="tag tag-green">Actif</b></div>
+            <div><span>▤ Intégrité des données</span><b class="tag tag-green">Vérifiée</b></div>
+            <div><span>▣ Journal des événements</span><button class="mini-button" data-goto="history">Consulter →</button></div>
+            <div><span>▥ Niveau de risque</span><b class="risk"><i></i><i></i><i></i><small>Faible</small></b></div>
+          </div>
+          <div class="cyber-footer"><span class="lock-icon">♙</span><div><strong>Connexion protégée</strong><small>Canal de communication chiffré (simulation)</small></div></div>
+        </section>
+
+        <section class="panel chart-panel temp-chart-panel">
+          <div class="panel-header"><div><span class="panel-symbol">∿</span><div><h3>Évolution de la température</h3><small>Suivi en temps réel (°C)</small></div></div><span class="chart-period">60 SECONDES</span></div>
+          <div class="chart-wrap"><canvas id="temperatureChart"></canvas></div>
+          <div class="chart-legend"><span><i class="legend-blue"></i>M1</span><span><i class="legend-green"></i>M2</span><span><i class="legend-orange"></i>M3</span><span><i class="legend-gray"></i>M4</span></div>
+        </section>
+        <section class="panel chart-panel vibration-chart-panel">
+          <div class="panel-header"><div><span class="panel-symbol">▥</span><div><h3>Niveau de vibrations</h3><small>Comparaison par moteur (mm/s)</small></div></div><span class="chart-period">SEUIL 4,0</span></div>
+          <div class="chart-wrap"><canvas id="vibrationChart"></canvas></div>
+        </section>
+        <section class="panel station-panel">
+          <div class="panel-header"><div><span class="panel-symbol">⌖</span><div><h3>Stations SEP-CONGO</h3><small>Sites concernés par le projet</small></div></div></div>
+          <div class="station-map">
+            <div class="map-grid"></div><div class="road road-one"></div><div class="road road-two"></div><div class="road road-three"></div>
+            <div class="map-pin pin-kisantu"><b></b><span>SEP-CONGO<br><strong>Kisantu</strong></span></div>
+            <div class="map-pin pin-lufu"><b></b><span>SEP-CONGO<br><strong>Lufu</strong></span></div>
+            <div class="map-distance">≈ 82 km</div>
+            <div class="map-coordinates">RDC · Province du Kongo Central<br><small>Stations de supervision du projet</small></div>
+          </div>
+        </section>
+
+        <section class="panel alerts-panel">
+          <div class="panel-header"><div><span class="panel-symbol alert-symbol">⚠</span><div><h3>Alertes récentes</h3><small>Événements détectés par le système</small></div></div><button class="text-button" data-goto="alarms">Voir tout →</button></div>
+          <div class="alert-list" id="recentAlerts"></div>
+        </section>
+        <section class="panel ai-panel">
+          <div class="panel-header"><div><span class="panel-symbol">✧</span><div><h3>Analyse prédictive & recommandations</h3><small>Aide à la décision – simulation IA</small></div></div><span class="ai-tag">IA SIMULÉE</span></div>
+          <div class="ai-content">
+            <div class="health-card"><div class="health-ring"><strong>87<small>%</small></strong></div><div><strong>Santé globale<br>des moteurs</strong><small class="green-text">Bon état général</small></div></div>
+            <div class="prediction-card"><strong>⌁ Maintenance prédictive</strong><p><i></i> Risque de défaillance : <b>M4</b> (à surveiller)</p><p><i></i> Maintenance recommandée : <b>dans 48 à 72 h</b></p><p><i></i> Vérifier les roulements et silentblocs</p></div>
+            <div class="recommend-card"><strong>✧ Recommandations IA</strong><p>✓ Surveiller la tendance des vibrations.</p><p>✓ Vérifier la pression d'huile du M2.</p><p>✓ Maintenir la température sous 95 °C.</p></div>
+          </div>
+        </section>
+      </div>
+      <section class="alternate-panel panel hidden" id="alternatePanel"></section>
+    </section>
+    <footer class="statusbar"><div><span class="pulse"></span><strong>Système opérationnel</strong></div><span>▤ Données simulées en temps réel</span><span>⬡ CPS sécurisé · TLS (simulation)</span><span class="clock">▣ <b id="footerClock">--</b></span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"><span>✓</span><p id="toastMessage">Action effectuée</p></div>
+<div class="modal-backdrop" id="confirmModal"><div class="modal"><div class="modal-icon">⚠</div><h3 id="modalTitle">Confirmer l'action</h3><p id="modalText">Voulez-vous continuer ?</p><div class="modal-actions"><button class="secondary-btn" id="cancelModal">Annuler</button><button class="primary-btn" id="confirmModalBtn">Confirmer</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
